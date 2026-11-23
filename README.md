@@ -1,8 +1,7 @@
-<p align="center"><img src="assets/banner.svg" alt="Statelis — Statistics, probability, histograms and estimation"></p>
+<p align="center"><img src="assets/banner.svg" alt="Statelis"></p>
 
 # Statelis
 
-**Statistics, probability, histograms and estimation.**
 
 > **Status: imported for review; not release-ready.** Candidate assignment and current verification are provisional; see [Audit](docs/AUDIT.md).
 
