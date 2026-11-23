@@ -1,7 +1,8 @@
+#include <stddef.h>
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
-#include "../include/surprisal.h"
+#include "pc_surprisal.h"
 int main(void)
 {
     uint32_t out=42u;

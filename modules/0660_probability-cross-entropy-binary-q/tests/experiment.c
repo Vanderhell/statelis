@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
 #include "../include/pc_probability_cross_entropy_binary_q.h"

@@ -1,7 +1,8 @@
+#include <stddef.h>
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
-#include "../include/mutual_info.h"
+#include "pc_mutual_info.h"
 int main(void)
 {
     const uint32_t independent[]={16384u,16384u,16384u,16384u};

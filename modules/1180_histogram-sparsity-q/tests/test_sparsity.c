@@ -1,7 +1,8 @@
+#include <stddef.h>
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
-#include "../include/histogram_sparsity.h"
+#include "pc_histogram_sparsity.h"
 int main(void)
 {
     const uint32_t all_empty[]={0u,0u,0u,0u};

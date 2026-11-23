@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include <stdint.h>
 #include <limits.h>
 #include "pc_cluster_update_center_i32.h"

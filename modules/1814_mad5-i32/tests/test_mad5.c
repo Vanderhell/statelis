@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "mad5_i32.h"
 #include <assert.h>
 #include <limits.h>

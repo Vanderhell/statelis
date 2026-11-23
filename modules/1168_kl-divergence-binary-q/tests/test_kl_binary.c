@@ -1,7 +1,8 @@
+#include <stddef.h>
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
-#include "../include/kl_binary.h"
+#include "pc_kl_binary.h"
 
 int main(void)
 {

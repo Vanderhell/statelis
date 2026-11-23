@@ -1,7 +1,8 @@
+#include <stddef.h>
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
-#include "../include/histogram_mode.h"
+#include "pc_histogram_mode.h"
 int main(void)
 {
     const uint32_t tied[]={0u,5u,5u,1u};

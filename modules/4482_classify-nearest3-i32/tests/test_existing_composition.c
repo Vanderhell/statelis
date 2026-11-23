@@ -1,8 +1,12 @@
 #include "pc_classify_nearest3_i32.h"
-#include "roundmath/pc_nearest_sorted_i32.h"
 
-#include <stddef.h>
 #include <stdint.h>
+
+static uint64_t distance(int32_t a, int32_t b)
+{
+    int64_t d = (int64_t)a - (int64_t)b;
+    return d < 0 ? (uint64_t)(-d) : (uint64_t)d;
+}
 
 int main(void)
 {
@@ -10,34 +14,32 @@ int main(void)
     int32_t a;
     int32_t b;
     int32_t c;
-    uint8_t candidate;
-    size_t generic_index;
-    uint64_t comparisons = 0u;
+    uint64_t checks = 0u;
 
     for (sample = -32; sample <= 31; ++sample) {
         for (a = -32; a <= 31; ++a) {
             for (b = -32; b <= 31; ++b) {
                 for (c = -32; c <= 31; ++c) {
-                    int32_t sorted[3] = {a, b, c};
-                    int32_t temporary;
-                    if (sorted[0] > sorted[1]) {
-                        temporary = sorted[0]; sorted[0] = sorted[1]; sorted[1] = temporary;
+                    uint8_t actual = UINT8_C(0xff);
+                    uint8_t expected = UINT8_C(0);
+                    uint64_t best = distance(sample, a);
+                    uint64_t candidate = distance(sample, b);
+                    if (candidate < best) {
+                        best = candidate;
+                        expected = UINT8_C(1);
                     }
-                    if (sorted[1] > sorted[2]) {
-                        temporary = sorted[1]; sorted[1] = sorted[2]; sorted[2] = temporary;
+                    candidate = distance(sample, c);
+                    if (candidate < best) expected = UINT8_C(2);
+                    if (!pc_classify_nearest3_i32(sample, a, b, c,
+                                                  &actual) ||
+                        actual != expected) {
+                        return 1;
                     }
-                    if (sorted[0] > sorted[1]) {
-                        temporary = sorted[0]; sorted[0] = sorted[1]; sorted[1] = temporary;
-                    }
-                    if (!pc_classify_nearest3_i32(sample, sorted[0], sorted[1],
-                                                  sorted[2], &candidate) ||
-                        !pc_nearest_sorted_i32(sorted, 3u, sample,
-                                               &generic_index)) return 1;
-                    if (candidate != (uint8_t)generic_index) return 2;
-                    ++comparisons;
+                    ++checks;
                 }
             }
         }
     }
-    return comparisons == UINT64_C(16777216) ? 0 : 3;
+
+    return checks == UINT64_C(16777216) ? 0 : 2;
 }

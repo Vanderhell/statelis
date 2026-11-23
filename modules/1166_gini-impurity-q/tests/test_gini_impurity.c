@@ -1,7 +1,8 @@
+#include <stddef.h>
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
-#include "../include/gini_impurity.h"
+#include "pc_gini_impurity.h"
 
 int main(void)
 {

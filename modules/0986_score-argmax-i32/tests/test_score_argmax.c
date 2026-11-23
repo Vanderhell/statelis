@@ -2,7 +2,7 @@
 #include <stddef.h>
 #include <stdio.h>
 #include <limits.h>
-#include "../include/score_argmax.h"
+#include "pc_score_argmax.h"
 static uint32_t s=0x19a7c305u;static uint32_t next(void){s^=s<<13;s^=s>>17;s^=s<<5;return s;}
 static size_t oracle(int32_t*v,size_t n){size_t k=0;for(size_t i=1;i<n;i++)if(v[i]>v[k])k=i;return k;}
 static int check(int32_t*v,size_t n){size_t x=99,y=oracle(v,n);return !pc_score_argmax_i32_experiment(v,n,&x)||x!=y;}

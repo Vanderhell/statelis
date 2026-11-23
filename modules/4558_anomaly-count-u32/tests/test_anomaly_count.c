@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "../include/pc_anomaly_count_u32.h"
 #include <assert.h>
 #include <stdint.h>

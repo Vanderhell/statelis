@@ -1,7 +1,8 @@
+#include <stddef.h>
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
-#include "../include/js_binary.h"
+#include "pc_js_binary.h"
 
 int main(void)
 {

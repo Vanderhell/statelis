@@ -1,7 +1,8 @@
+#include <stddef.h>
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
-#include "../include/binary_entropy.h"
+#include "pc_binary_entropy.h"
 
 int main(void)
 {

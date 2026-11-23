@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "../include/pc_hist_contrast_stretch_u8.h"
 #include <assert.h>
 #include <stdint.h>

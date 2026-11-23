@@ -1,6 +1,7 @@
+#include <stddef.h>
 #include <assert.h>
 #include <stdint.h>
-#include "../include/merge.h"
+#include "pc_merge.h"
 
 int main(void)
 {

@@ -1,7 +1,8 @@
+#include <stddef.h>
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
-#include "../include/cross_entropy.h"
+#include "pc_cross_entropy.h"
 int main(void)
 {
     const uint32_t pure[]={65536u};

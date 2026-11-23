@@ -16,7 +16,7 @@ static void check(const uint32_t *a,const uint32_t *b,size_t n) {
 }
 int main(void) {
     uint32_t a,b,code,seed=UINT32_C(0x1936cafe),trial,i,n;
-    uint32_t x[64],y[64];
+    uint32_t x[64] = { 0u }, y[64] = { 0u };
     /* Exhaust all pairs of vectors of lengths 0..4 over {0,1,2,UINT32_MAX}. */
     for(n=0u;n<=4u;++n) {
         uint32_t total=1u; for(i=0u;i<n;++i) total*=4u;

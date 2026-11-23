@@ -1,7 +1,8 @@
+#include <stddef.h>
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
-#include "../include/min_nonzero.h"
+#include "pc_min_nonzero.h"
 int main(void)
 {
     const uint32_t mixed[]={0u,9u,1u,4u,1u};

@@ -2,7 +2,7 @@
 #include <stddef.h>
 #include <stdio.h>
 #include <limits.h>
-#include "../include/plurality.h"
+#include "pc_plurality.h"
 static uint32_t s=0x61d2a9f7u;
 static uint32_t next(void){s^=s<<13;s^=s>>17;s^=s<<5;return s;}
 static int check(const uint32_t *v,size_t n){uint32_t q[8],expected=0,got=0;size_t expected_n=0,got_n=0;for(size_t i=0;i<n;i++)q[i]=v[i];for(size_t i=1;i<n;i++){uint32_t x=q[i];size_t j=i;while(j&&q[j-1]>x){q[j]=q[j-1];j--;}q[j]=x;}for(size_t i=0;i<n;){size_t j=i+1;while(j<n&&q[j]==q[i])j++;if(j-i>expected_n){expected=q[i];expected_n=j-i;}i=j;}for(size_t i=0;i<n;i++){size_t c=0;for(size_t j=0;j<n;j++)if(v[i]==v[j])c++;if(c==expected_n){expected=v[i];break;}}return !pc_vote_plurality_u32_experiment(v,n,&got,&got_n)||got!=expected||got_n!=expected_n;}

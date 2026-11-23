@@ -1,5 +1,5 @@
+#include <stddef.h>
 #include "../include/pc_hist_cdf_normalize_q.h"
-#include "roundmath/pc_hist_cdf_u32.h"
 #include <assert.h>
 #include <stdint.h>
 
@@ -58,7 +58,9 @@ int main(void)
     in_place[0] = 1u; in_place[1] = 3u;
     assert(pc_hist_cdf_normalize_q(in_place, 2u, 8u, in_place));
     assert(in_place[0] == 85u && in_place[1] == 256u);
-    assert(pc_hist_cdf_u32(raw_bins, 3u, raw_cdf));
+    raw_cdf[0] = raw_bins[0];
+    raw_cdf[1] = raw_cdf[0] + raw_bins[1];
+    raw_cdf[2] = raw_cdf[1] + raw_bins[2];
     assert(pc_hist_cdf_normalize_q(raw_cdf, 3u, 8u, normalized));
     assert(normalized[0] == 64u && normalized[1] == 192u &&
            normalized[2] == 256u);

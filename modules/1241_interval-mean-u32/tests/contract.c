@@ -1,4 +1,5 @@
 #include <stdint.h>
+#include <stddef.h>
 #include "roundmath/pc_interval_mean_u32.h"
 #define CHECK(x) do { if (!(x)) return __LINE__; } while (0)
 int main(void) {
