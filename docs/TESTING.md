@@ -27,6 +27,8 @@ All entries below used strict target warnings (`/W4 /WX` with MSVC, `-Wall -Wext
 
 GCC ASan and UBSan: **NOT RUN** in the current Windows toolchain; sanitizer runtime libraries are unavailable. GitHub Actions is configured to run both on Ubuntu. Remote workflow results are recorded only after an actual run.
 
+The workflow for commit `8e8fde8281b4ea58acea30acf7e4b9339bd7dd74` (run [45852854493](https://github.com/Vanderhell/statelis/actions/runs/45852854493)) did not execute: all eight jobs failed before starting steps. GitHub's check annotation reports an account payment/spending-limit restriction. Treat remote CI and its sanitizer jobs as **NOT RUN**, not as code test failures or passes.
+
 ## Hardware evidence
 
 - Current ESP32-S3 API-level validation: **HW NOT VERIFIED**.
