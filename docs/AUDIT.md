@@ -18,6 +18,7 @@ The preserved module tests initially failed to compile after migration because t
 - ClangCL 19.1.5 Debug and Release: PASS, 162/162 each.
 - GCC ASan and UBSan: NOT RUN locally because this Windows GCC distribution has no sanitizer runtimes.
 - GitHub Actions for commit `8e8fde8281b4ea58acea30acf7e4b9339bd7dd74`: all eight jobs failed before any step. The check annotation identifies an account payment/spending-limit restriction; remote CI and its sanitizer jobs are NOT RUN.
+- Follow-up workflow [45853203387](https://github.com/Vanderhell/statelis/actions/runs/45853203387) on the documentation commit had the same eight pre-step failures; no remote test ran.
 - ESP32-S3 current revision: HW NOT VERIFIED; cycles and isolated memory measurements NOT MEASURED.
 - Full independent mathematical contract review for all 53 operations: incomplete. Test-suite success and preserved oracle execution do not prove exhaustive correctness.
 

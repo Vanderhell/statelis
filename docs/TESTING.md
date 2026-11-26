@@ -29,6 +29,8 @@ GCC ASan and UBSan: **NOT RUN** in the current Windows toolchain; sanitizer runt
 
 The workflow for commit `8e8fde8281b4ea58acea30acf7e4b9339bd7dd74` (run [45852854493](https://github.com/Vanderhell/statelis/actions/runs/45852854493)) did not execute: all eight jobs failed before starting steps. GitHub's check annotation reports an account payment/spending-limit restriction. Treat remote CI and its sanitizer jobs as **NOT RUN**, not as code test failures or passes.
 
+The follow-up documentation commit's workflow [45853203387](https://github.com/Vanderhell/statelis/actions/runs/45853203387) has the same result: eight jobs failed before any steps due to the same account restriction. The latest pushed revision therefore has **remote CI NOT RUN**.
+
 ## Hardware evidence
 
 - Current ESP32-S3 API-level validation: **HW NOT VERIFIED**.
