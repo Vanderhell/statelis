@@ -1,0 +1,6 @@
+/build*/
+/CMakeFiles/
+/CMakeCache.txt
+/Testing/
+*.user
+*.suo

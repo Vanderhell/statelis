@@ -1,34 +1,36 @@
-# Statelis Testing
+# Testing Statelis
 
-## Reproduce the strict C99 host checks
+## Run the host suite
 
 ```sh
-cmake -S . -B build -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
+cmake -S . -B build -DSTATELIS_BUILD_TESTS=ON -DSTATELIS_STRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
 cmake --build build --config Debug
 ctest --test-dir build -C Debug --output-on-failure
-cmake -S . -B build-release -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Release
-cmake --build build-release --config Release
-ctest --test-dir build-release -C Release --output-on-failure
 ```
 
-## Recorded host results (2026-11-23)
+For Release, configure a separate build directory and set `CMAKE_BUILD_TYPE=Release`. MSVC uses the selected `--config` at build and test time. The test targets explicitly keep their checks enabled when `NDEBUG` is set.
 
-- GCC 16.1.0 Debug/Release: PASS (107 / 107 CTest entries).
-- Clang 22.1.8 Debug/Release: PASS (107 / 107 CTest entries).
-- MSVC Debug/Release: PASS / PASS (local project run plus private Actions for projects with remotes).
-- GCC 13.3.0 ASan/UBSan: PASS / PASS on the current source revision (Ubuntu 24.04 via WSL locally or private Actions).
-- Root CTest C source files: 45.
-- Direct-call inventory: 34/54 names occur in root CTest source files; 52 have a direct call in preserved module test sources; 2 have no located direct call.
+The registered suite contains 162 CTest entries: 45 preserved root programs, 1 newly added direct regression/coverage test, 62 preserved module oracle programs, 53 standalone public-header compile checks, and one C++ aggregate-header check. The public API inventory has 53 functions; a source inventory confirms a direct call to each in the enabled root or preserved module tests (53/53). This is direct-call coverage evidence, not a claim of complete semantic or code coverage.
 
-The call inventory is syntactic evidence, not a review of test assertions, oracle independence, or semantic completeness. CMake currently enables compatible module test sources by default; project test status is reported separately and must be checked before treating any source call as validated. Release checks remain active through `-UNDEBUG` (GCC/Clang) or `/UNDEBUG` (MSVC) on test targets.
+## Recorded local matrix (2026-11-26)
 
-## ESP32-S3 evidence
+All entries below used strict target warnings (`/W4 /WX` with MSVC, `-Wall -Wextra -Wpedantic -Werror` with GCC/Clang), and each completed with **162/162 tests passing**:
 
-- Current hardware status: `HW NOT VERIFIED`; COM36 was not present in the current device inventory on 2026-11-23. No device was modified.
-- Individual per-API hardware checks, cycle counts and isolated memory measurements: NOT RUN.
-- Any project marker below is historical project-suite evidence from 2026-11-19, not current hardware verification.
+| Compiler | Configuration | Result |
+|---|---|---|
+| GCC 16.1.0 | Debug | PASS |
+| GCC 16.1.0 | Release | PASS |
+| MSVC 19.42.34444 | Debug | PASS |
+| MSVC 19.42.34444 | Release | PASS |
+| ClangCL 19.1.5 | Debug | PASS |
+| ClangCL 19.1.5 | Release | PASS |
 
-- Device: COM36, ESP32-S3 revision 0.2, configured at 240 MHz with 16 MB flash and 8 MB PSRAM.
-- Project marker: `STATELIS_ALL38_PASS` — 38 compiled root-test programs reported PASS.
-- This run exercises project test programs; it does not report a separately identified hardware test for every public API.
-- Archived tests outside the root CTest wiring are not covered by this result.
+GCC ASan and UBSan: **NOT RUN** in the current Windows toolchain; sanitizer runtime libraries are unavailable. GitHub Actions is configured to run both on Ubuntu. Remote workflow results are recorded only after an actual run.
+
+## Hardware evidence
+
+- Current ESP32-S3 API-level validation: **HW NOT VERIFIED**.
+- Per-API cycles and isolated library flash, static RAM, and stack: **NOT MEASURED**.
+- Historical project-level firmware result: `STATELIS_ALL38_PASS` (38 test programs, reported 2026-11-19). This is historical suite evidence and does not establish current-revision, all-API hardware coverage.
+
+See [Audit](AUDIT.md) and [Performance](PERFORMANCE.md) for scope and limitations.

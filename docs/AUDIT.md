@@ -1,17 +1,23 @@
-# Statelis Audit register
+# Statelis audit register
 
-## Scope and current evidence
+## Scope and inventory
 
-- Project scope: Statistics, probability, histograms and estimation.
-- Implemented public declarations inventoried from `include/` and matched to `src/`: 54.
-- Candidate package assignments: 52; assignments are provisional and do not establish API equivalence.
-- Root CTest C sources: 45.
-- Direct-call scan: 34 root-test source, 52 preserved module-test source, 2 without a located direct call.
-- Overall readiness: imported for review; not release-ready.
+- Public callable API: **53 functions** across 52 implementation translation units. The aggregate header and the operation headers compile independently.
+- Two declarations found only in preserved support snapshots have no implementation here; a packet-loss helper used by CDF normalization is private. They are not counted as public APIs.
+- Every one of the 53 public functions has a direct call in an enabled root or preserved module test. The suite has 162 registered tests in the validated matrix.
+- No production algorithm change was made during namespace/product layout migration. A normalized function-body comparison against the preserved baseline matched 53/53 public API bodies; differences were namespace or renamed constant substitutions. CDF normalization now calls a private internal helper with unchanged arithmetic.
 
-## Remaining audit work
+## Confirmed infrastructure defect and correction
 
-- Manually review test assertions, independent references, and boundary/error behavior for every API; a direct-call scan does not prove meaningful coverage.
-- Add direct tests for the 2 implemented APIs with no located root or preserved module-test call.
-- Add and execute an individually identifiable hardware check for every API before claiming per-primitive ESP32-S3 coverage.
-- Measure per-API performance, isolated library flash/RAM, and stack use before making performance or footprint claims.
+The preserved module tests initially failed to compile after migration because their compatibility preinclude renamed legacy symbols but did not include the replacement public declarations. The failing reproduction was a module test referencing the accumulated min/max state type, and several other tests showed implicit declarations. `tests/legacy_compat.h` now includes the public aggregate header before defining the legacy test-only symbol aliases. All preserved tests then compile and pass. This is a test integration defect; no production algorithm defect was confirmed.
+
+## Verification status
+
+- GCC 16.1.0 Debug and Release: PASS, 162/162 each.
+- MSVC 19.42.34444 Debug and Release: PASS, 162/162 each.
+- ClangCL 19.1.5 Debug and Release: PASS, 162/162 each.
+- GCC ASan and UBSan: NOT RUN locally because this Windows GCC distribution has no sanitizer runtimes.
+- ESP32-S3 current revision: HW NOT VERIFIED; cycles and isolated memory measurements NOT MEASURED.
+- Full independent mathematical contract review for all 53 operations: incomplete. Test-suite success and preserved oracle execution do not prove exhaustive correctness.
+
+See [Testing](TESTING.md), [API Reference](API_REFERENCE.md), [Architecture](ARCHITECTURE.md), and [Performance](PERFORMANCE.md).

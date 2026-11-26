@@ -1,10 +1,11 @@
-# Statelis Performance and memory
+# Performance and memory
 
-## Measured project-level evidence
+## Current revision
 
-- ESP32-S3 project marker: `STATELIS_ALL38_PASS`; project test firmware binary: 337344 bytes.
-- Static RAM reported by the toolchain: 23864 bytes for the `WHOLE_SKETCH` scope; this includes the test sketch/runtime and is not an isolated library footprint.
-- Per-API cycles and median/minimum/maximum timings: NOT MEASURED.
-- Isolated library flash, isolated static RAM and measured stack high-water: NOT MEASURED.
+Per-API cycle counts and execution-time distributions: **NOT MEASURED**. Isolated library flash contribution, static RAM contribution, and stack use: **NOT MEASURED**. No timing or footprint guarantee is made.
 
-Whole-test-firmware size must not be presented as library-only size. No per-operation timing or memory guarantee is claimed.
+## Historical project-level evidence
+
+A prior ESP32-S3 test build reported a 337,344-byte firmware image and 23,864 bytes of static RAM for the complete test sketch. Those totals include the harness and platform runtime; they are not isolated Statelis measurements. The corresponding historical test marker is documented in [Testing](TESTING.md). It is not current-revision, per-API hardware evidence.
+
+No hardware figure should be used to infer worst-case execution time or maximum stack consumption. A future measurement must record target, clock, toolchain, optimization, workload and methodology, and separate the library from framework and test-harness costs.

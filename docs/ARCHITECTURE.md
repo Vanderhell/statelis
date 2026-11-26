@@ -1,20 +1,25 @@
-# Statelis Architecture and integration
+# Architecture and integration
 
-## Project layout
+## Layout
 
-- `include/`: public C headers.
-- `src/`: staged implementation files linked by the static target.
-- `modules/`: preserved candidate packages and provenance, including source tests and historical hardware records when present.
-- `tests/`: tests registered by the root CMake configuration.
-- `catalog/modules.csv`: source-candidate mapping and artifact evidence.
+- `include/statelis/` contains self-contained public C99 headers and the aggregate `statelis.h`.
+- `src/` contains one descriptive production translation unit per operation group; private support is under `src/internal/`.
+- `tests/` contains active tests and preserved oracle snapshots. The preserved material is test-only and is not installed or linked into the production target.
+- `examples/` contains optional, buildable integration examples.
 
-## CMake integration
+## CMake package
+
+The production target is `Statelis::Statelis`. Tests and examples are disabled by default.
 
 ```cmake
-add_subdirectory(path/to/statelis)
-target_link_libraries(your_target PRIVATE statelis)
+find_package(Statelis CONFIG REQUIRED)
+target_link_libraries(application PRIVATE Statelis::Statelis)
 ```
 
-For selected-file integration, compile the corresponding `src/*.c` file(s) and add `include/` to the include path. Verify all transitive project dependencies and strict C99 compatibility for the selected subset; imported sources may still need dependency review.
+Alternatively, use `add_subdirectory(path/to/statelis)` and link `Statelis::Statelis`. Installation exports a package configuration usable by `find_package()`.
 
-No operating-system service is required by the root library target. Check each selected primitive's implementation for allocation and stack requirements before embedded use.
+## Direct source integration
+
+Add `include/` to the include path, include the operation header, and compile the corresponding source file. The source units use the private header in `src/internal/` only where shared implementation support is needed. The project has no mandatory heap, operating-system, or external-library dependency.
+
+Each API receives caller-owned buffers and state; there is no hidden global state in the production library. Check the individual header contract for supported aliasing, ranges, failure behavior, and storage requirements.
