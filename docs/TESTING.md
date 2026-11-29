@@ -10,11 +10,13 @@ ctest --test-dir build -C Debug --output-on-failure
 
 For Release, configure a separate build directory and set `CMAKE_BUILD_TYPE=Release`. MSVC uses the selected `--config` at build and test time. The test targets explicitly keep their checks enabled when `NDEBUG` is set.
 
-The registered suite contains 162 CTest entries: 45 preserved root programs, 1 newly added direct regression/coverage test, 62 preserved module oracle programs, 53 standalone public-header compile checks, and one C++ aggregate-header check. The public API inventory has 53 functions; a source inventory confirms a direct call to each in the enabled root or preserved module tests (53/53). This is direct-call coverage evidence, not a claim of complete semantic or code coverage.
+The registered suite contains 163 CTest entries: 46 root programs, 62 preserved module oracle programs, 53 standalone public-header compile checks, and one C++ aggregate-header check. The public API inventory has 53 functions; direct-call coverage is checked against the current headers and includes `tests/surprisal_q_differential.c`, which exhaustively checks all 65,536 valid probability codes against a `logl` reference, with monotonicity and failure-output checks. This is direct-call evidence, not a claim of full code coverage or exhaustive testing of other APIs.
 
 ## Recorded local matrix (2026-11-26)
 
-All entries below used strict target warnings (`/W4 /WX` with MSVC, `-Wall -Wextra -Wpedantic -Werror` with GCC/Clang), and each completed with **162/162 tests passing**:
+The following full-suite matrix was executed before `surprisal_q_differential.c` was added. On the current tree, the new test was separately built and run in GCC 16.1.0 and MSVC 19.42.34444 Debug and Release; all four targeted runs passed. The current registered suite contains 163 entries, but that complete suite has not yet been rerun on this exact source revision.
+
+Previously executed full-suite matrix (162 CTest entries), with strict target warnings (`/W4 /WX` with MSVC, `-Wall -Wextra -Wpedantic -Werror` with GCC/Clang):
 
 | Compiler | Configuration | Result |
 |---|---|---|
