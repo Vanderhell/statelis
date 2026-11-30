@@ -19,7 +19,7 @@ static uint64_t neg_log2_probability_q32(uint32_t raw)
     return ((uint64_t)(16u-exponent)<<32u)-fraction;
 }
 
-bool statelis_surprisal_q_experiment(uint32_t probability_q16,uint32_t *surprisal_q16)
+bool statelis_surprisal_q(uint32_t probability_q16,uint32_t *surprisal_q16)
 {
     uint64_t raw, quotient, remainder;
     if ((surprisal_q16==0)||(probability_q16==0u)||(probability_q16>ONE)) return false;

@@ -14,7 +14,7 @@ The registered suite contains 163 CTest entries: 46 root programs, 62 preserved 
 
 ## Recorded local matrix (2026-11-26)
 
-The following full-suite matrix was executed before `surprisal_q_differential.c` was added. On the current tree, the new test was separately built and run in GCC 16.1.0 and MSVC 19.42.34444 Debug and Release; all four targeted runs passed. The current registered suite contains 163 entries, but that complete suite has not yet been rerun on this exact source revision.
+The full-suite matrix below predates `surprisal_q_differential.c`. On the current GCC 16.1 strict C99 Release tree, the library and test targets build successfully; the direct differential test and isolated public-header check both pass (2/2 targeted CTest entries). The full suite and other toolchains have not been rerun on this exact source revision.
 
 Previously executed full-suite matrix (162 CTest entries), with strict target warnings (`/W4 /WX` with MSVC, `-Wall -Wextra -Wpedantic -Werror` with GCC/Clang):
 

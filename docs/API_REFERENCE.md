@@ -13,7 +13,7 @@ For each operation, the nearby contract note is transcribed from its public head
 bool statelis_accumulate_minmax_i32(int32_t sample, statelis_accumulate_minmax_i32_state *state);
 ```
 
-- `probability_q16` is Q16.16 probability in `[1, 65536]`; zero and values above one are rejected. On success, `surprisal_q16` is `-log2(probability)` in Q16.16, rounded to nearest integer code; the output is unchanged on failure. This remains an experimental approximation API. Direct test: `tests/surprisal_q_differential.c`, exhaustive over the 65,536 valid integer input codes against an independent `logl` reference and checking monotonicity and invalid-input output preservation; observed error is at most one Q16.16 output code on this domain.
+- `probability_q16` is Q16.16 probability in `[1, 65536]`; zero and values above one are rejected. On success, `surprisal_q16` is `-log2(probability)` in Q16.16, rounded to nearest integer code; the output is unchanged on failure. The implementation uses a fixed 32-step fractional logarithm approximation. Direct test: `tests/surprisal_q_differential.c`, exhaustive over the 65,536 valid integer input codes against an independent `logl` reference and checking monotonicity and invalid-input output preservation; observed error is at most one Q16.16 output code on this domain.
 - Direct test: present in the enabled root or preserved module test suite (verified inventory: 53/53 public functions).
 
 ## `statelis_anomaly_count_u32`
@@ -651,16 +651,16 @@ bool statelis_sensor_vote_weighted_i32(int32_t v0, uint32_t w0, int32_t v1, uint
 - Header contract: Three categorical sensors; succeed only when one code has > half total weight.
 - Direct test: present in the enabled root or preserved module test suite (verified inventory: 53/53 public functions).
 
-## `statelis_surprisal_q_experiment`
+## `statelis_surprisal_q`
 
 - Public header: [`statelis_surprisal.h`](../include/statelis/statelis_surprisal.h)
 - Implementation unit: [`surprisal_q.c`](../src/surprisal_q.c)
 
 ```c
-bool statelis_surprisal_q_experiment(uint32_t probability_q16,uint32_t *surprisal_q16);
+bool statelis_surprisal_q(uint32_t probability_q16,uint32_t *surprisal_q16);
 ```
 
-- `probability_q16` is a Q16.16 probability in `[1, 65536]`; zero and values above one are rejected. On success, `surprisal_q16` is `-log2(probability)` in Q16.16, rounded to nearest integer code; the output is unchanged on failure. This remains an experimental approximation API. Direct test: `tests/surprisal_q_differential.c`, exhaustive over all 65,536 valid integer inputs against an independent `logl` reference and checking monotonicity and invalid-input output preservation; observed error is at most one Q16.16 output code on this tested domain.
+- `probability_q16` is a Q16.16 probability in `[1, 65536]`; zero and values above one are rejected. On success, `surprisal_q16` is `-log2(probability)` in Q16.16, rounded to nearest integer code; the output is unchanged on failure. The implementation uses a fixed 32-step fractional logarithm approximation. Direct test: `tests/surprisal_q_differential.c`, exhaustive over all 65,536 valid integer inputs against an independent `logl` reference and checking monotonicity and invalid-input output preservation; observed error is at most one Q16.16 output code on this tested domain.
 - Direct test: `tests/surprisal_q_differential.c`.
 
 ## `statelis_vote_plurality_u32_experiment`

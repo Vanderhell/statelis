@@ -17,7 +17,7 @@ int main(void)
         uint32_t expected = (uint32_t)floorl(scaled + 0.5L);
         uint32_t error;
 
-        CHECK(statelis_surprisal_q_experiment(probability, &actual));
+        CHECK(statelis_surprisal_q(probability, &actual));
         error = actual > expected ? actual - expected : expected - actual;
         CHECK(error <= 1u);
         CHECK(actual <= previous);
@@ -27,13 +27,13 @@ int main(void)
     CHECK(previous == 0u);
     {
         uint32_t output = UINT32_C(0x13579bdf);
-        CHECK(!statelis_surprisal_q_experiment(0u, &output));
+        CHECK(!statelis_surprisal_q(0u, &output));
         CHECK(output == UINT32_C(0x13579bdf));
-        CHECK(!statelis_surprisal_q_experiment(UINT32_C(65537), &output));
+        CHECK(!statelis_surprisal_q(UINT32_C(65537), &output));
         CHECK(output == UINT32_C(0x13579bdf));
-        CHECK(!statelis_surprisal_q_experiment(UINT32_MAX, &output));
+        CHECK(!statelis_surprisal_q(UINT32_MAX, &output));
         CHECK(output == UINT32_C(0x13579bdf));
-        CHECK(!statelis_surprisal_q_experiment(1u, NULL));
+        CHECK(!statelis_surprisal_q(1u, NULL));
     }
 
     return 0;
