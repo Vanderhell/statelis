@@ -13,7 +13,7 @@ For each operation, the nearby contract note is transcribed from its public head
 bool statelis_accumulate_minmax_i32(int32_t sample, statelis_accumulate_minmax_i32_state *state);
 ```
 
-- `probability_q16` is Q16.16 probability in `[1, 65536]`; zero and values above one are rejected. On success, `surprisal_q16` is `-log2(probability)` in Q16.16, rounded to nearest integer code; the output is unchanged on failure. The implementation uses a fixed 32-step fractional logarithm approximation. Direct test: `tests/surprisal_q_differential.c`, exhaustive over the 65,536 valid integer input codes against an independent `logl` reference and checking monotonicity and invalid-input output preservation; observed error is at most one Q16.16 output code on this domain.
+- On an uninitialized state, stores `sample` as both minimum and maximum and marks the state initialized. Otherwise updates the extrema. Returns false for a null state or an initialized state whose minimum exceeds its maximum; rejected calls preserve the state.
 - Direct test: present in the enabled root or preserved module test suite (verified inventory: 53/53 public functions).
 
 ## `statelis_anomaly_count_u32`
