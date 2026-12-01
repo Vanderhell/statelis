@@ -10,11 +10,11 @@ ctest --test-dir build -C Debug --output-on-failure
 
 For Release, configure a separate build directory and set `CMAKE_BUILD_TYPE=Release`. MSVC uses the selected `--config` at build and test time. The test targets explicitly keep their checks enabled when `NDEBUG` is set.
 
-The registered suite contains 163 CTest entries. The public API inventory has 53 functions; direct-call coverage is checked against the current headers. Among the differential tests, `tests/surprisal_q_differential.c` exhaustively checks all 65,536 valid probability codes against a `logl` reference, while `tests/odds_probability_q_experiment.c` checks every odds input from 0 through 65,535 and 100,000 fixed-seed full-width values against an independent binary-search/exact-distance reference. These are direct-call and semantic checks, not a claim of full code coverage or exhaustive testing of other APIs.
+The registered suite contains 164 CTest entries. The public API inventory has 53 functions; direct-call coverage is checked against the current headers. Among the differential tests, `tests/surprisal_q_differential.c` exhaustively checks all 65,536 valid probability codes against a `logl` reference; `tests/binary_entropy_q_differential.c` exhausts all 65,537 Q16.16 inputs against an independent `logl` reference; and `tests/odds_probability_q_experiment.c` checks every odds input from 0 through 65,535 and 100,000 fixed-seed full-width values against an independent binary-search/exact-distance reference. These are direct-call and semantic checks, not a claim of full code coverage or exhaustive testing of other APIs.
 
 ## Recorded local matrix (2026-12-01)
 
-On the current GCC 16.1 strict C99 tree, the complete 163-entry CTest suite passed in both Debug and Release. The changed odds-to-probability differential test also passed with Clang 22.1.8 using strict C99 warnings and UBSan trap instrumentation. The full Clang and MSVC suites have not been rerun on this exact source revision.
+On the current GCC 16.1 strict C99 tree, the complete 164-entry CTest suite passed in both Debug and Release. The binary entropy differential test passed with Clang 22.1.8 using strict C99 warnings and UBSan trap instrumentation. The full Clang and MSVC suites have not been rerun on this exact source revision.
 
 Previously executed full-suite matrix (162 CTest entries), with strict target warnings (`/W4 /WX` with MSVC, `-Wall -Wextra -Wpedantic -Werror` with GCC/Clang):
 

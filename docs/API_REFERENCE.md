@@ -76,8 +76,8 @@ bool statelis_bernoulli_loglik_q(uint32_t probability_q16,uint32_t outcome,int32
 bool statelis_binary_entropy_q_experiment(uint32_t probability_q16,uint32_t *entropy_q16);
 ```
 
-- Header contract: No detailed contract comment accompanies this declaration. Its parameter and return types are shown above; inspect the implementation and tests before relying on edge-case behavior.
-- Direct test: present in the enabled root or preserved module test suite (verified inventory: 53/53 public functions).
+- Contract: `probability_q16` is an unsigned Q16.16 value in `[0, 65536]`. Returns binary Shannon entropy `-p*log2(p) - (1-p)*log2(1-p)` in unsigned Q16.16, rounded to the nearest integer code; endpoint terms with zero probability contribute zero. Returns false for a null output or input above 65536 and leaves the output unchanged on failure. The implementation uses a fixed 32-step fractional logarithm approximation.
+- Direct test: [`binary_entropy_q_differential.c`](../tests/binary_entropy_q_differential.c) exhausts all 65,537 Q16.16 inputs against a `logl` reference rounded independently to nearest-even, and checks symmetry, monotonicity on `[0, 0.5]`, range and invalid-input output preservation. On GCC 16.1.0 / Windows x64, every rounded result matched the reference; the largest observed absolute error from the unrounded long-double result was 0.499921896 Q16.16 codes at input 5467. This is measured evidence over the full discrete input domain against the host math-library reference, not a proof of a real-number error bound.
 
 ## `statelis_circular_weighted_mean_q`
 

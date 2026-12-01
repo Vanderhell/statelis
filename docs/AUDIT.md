@@ -4,7 +4,7 @@
 
 - Public callable API: **53 functions** across 52 implementation translation units. The aggregate header and the operation headers compile independently.
 - Two declarations found only in preserved support snapshots have no implementation here; a packet-loss helper used by CDF normalization is private. They are not counted as public APIs.
-- Every one of the 53 public functions has a direct call in an enabled root or preserved module test. The current suite has 163 registered tests.
+- Every one of the 53 public functions has a direct call in an enabled root or preserved module test. The current suite has 164 registered tests.
 - No production algorithm change was made during namespace/product layout migration. A normalized function-body comparison against the preserved baseline matched 53/53 public API bodies; differences were namespace or renamed constant substitutions. CDF normalization now calls a private internal helper with unchanged arithmetic.
 
 ## Confirmed infrastructure defect and correction
@@ -13,9 +13,10 @@ The preserved module tests initially failed to compile after migration because t
 
 ## Verification status
 
-- GCC 16.1.0 Debug and Release: PASS, 163/163 each (2026-12-01).
-- Clang 22.1.8 strict C99 plus UBSan trap instrumentation: the updated odds-to-probability differential test PASS (2026-12-01); full-suite Clang was not rerun.
+- GCC 16.1.0 Debug and Release: PASS, 164/164 each (2026-12-01).
+- Clang 22.1.8 strict C99 plus UBSan trap instrumentation: the updated odds-to-probability and binary-entropy differential tests PASS (2026-12-01); these are targeted paths, not a full-suite Clang run.
 - `statelis_odds_probability_q`: strengthened the test oracle from production-shaped quotient/remainder arithmetic to an independent binary search over the result domain with exact nearest-even distance comparison. Added 100,000 deterministic full-width inputs, retaining exhaustive low-domain and boundary coverage. No production defect was found or production algorithm changed.
+- `statelis_binary_entropy_q_experiment`: added an independent `logl` reference over all 65,537 valid Q16.16 inputs. All rounded output codes matched; maximum observed distance from the unrounded host reference was 0.499921896 Q16.16 codes (input 5467). This is a measurement against the host math library, not a proven real-number error bound. No production defect or algorithm change.
 - MSVC 19.42.34444 Debug and Release: PASS, 162/162 each.
 - ClangCL 19.1.5 Debug and Release: PASS, 162/162 each.
 - GCC ASan and UBSan: NOT RUN locally because this Windows GCC distribution has no sanitizer runtimes.
