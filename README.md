@@ -47,7 +47,10 @@ Link the `Statelis::Statelis` target through `add_subdirectory()`, or install th
 
 ## Validation
 
-The local GCC, MSVC, and ClangCL Debug/Release matrices pass; the enabled suite registers 162 checks. GCC ASan/UBSan are not available in the current local Windows toolchain. Current ESP32-S3 API-level verification is **HW NOT VERIFIED**; per-API timing and isolated memory costs are **NOT MEASURED**. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md) for exact evidence and limitations.
+GCC 16.1.0 strict C99 Debug and Release passed 164/164 tests each. MSVC 19.42 passed 164/164 in Debug and Release on the current API naming revision. Selected Clang UBSan-instrumented differential tests passed; full-suite ASan/UBSan are NOT RUN. ESP32-S3: HW NOT VERIFIED; per-API timing and isolated memory: NOT MEASURED.
+
+See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md) for scope.
+
 
 ## Documentation and license
 
