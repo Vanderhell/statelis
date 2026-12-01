@@ -213,7 +213,7 @@ bool statelis_fraction_mediant_i32(int32_t a_num, int32_t a_den,
 ```
 
 - For rational inputs with nonzero denominators, normalizes denominator signs, reduces the inputs, forms the mediant `(a_num + b_num)/(a_den + b_den)`, then reduces the result. Returns false for zero denominators, null or identical output pointers, or a result that cannot fit the int32 outputs; outputs are unchanged on failure. The resulting denominator is positive.
-- Direct test: [`fraction_mediant_i32_test_basic.c`](../tests/fraction_mediant_i32_test_basic.c) covers reduction, negative denominators, zero numerator, zero denominator and identical outputs.
+- Direct test: [`fraction_mediant_i32_test_basic.c`](../tests/fraction_mediant_i32_test_basic.c) covers reduction, negative denominators, zero numerator, `INT32_MIN`/`INT32_MAX`, an unrepresentable positive denominator, null/identical outputs and preservation of both outputs on failure.
 
 ## `statelis_frugal_median_i32_experiment_init`
 

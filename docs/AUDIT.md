@@ -19,6 +19,7 @@ The preserved module tests initially failed to compile after migration because t
 - `statelis_binary_entropy_q_experiment`: added an independent `logl` reference over all 65,537 valid Q16.16 inputs. All rounded output codes matched; maximum observed distance from the unrounded host reference was 0.499921896 Q16.16 codes (input 5467). This is a measurement against the host math library, not a proven real-number error bound. No production defect or algorithm change.
 - Replaced stale provisional comments in the public headers for `statelis_interval_mean_u32` and `statelis_predict_median3_i32` with concise contracts derived from the implementation and existing enabled tests. Also removed the extra historical nested include guards from those two headers; their public include guards and declarations are unchanged.
 - Installed the current Release package and verified separate external GCC C99 and G++ C++11 `find_package(Statelis CONFIG REQUIRED)` consumers. Both built, linked and ran; the C consumer also exercised binary entropy without a transitive `libm` dependency.
+- Strengthened the fraction-mediant direct test with `INT32_MIN`/`INT32_MAX`, an unrepresentable positive output denominator, null output and complete preservation checks. No implementation change or defect confirmed.
 - MSVC 19.42.34444 Debug and Release: PASS, 162/162 each.
 - ClangCL 19.1.5 Debug and Release: PASS, 162/162 each.
 - GCC ASan and UBSan: NOT RUN locally because this Windows GCC distribution has no sanitizer runtimes.
