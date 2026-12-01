@@ -198,8 +198,8 @@ bool statelis_distance_histogram_l1_u32(const uint32_t *a, const uint32_t *b,
 bool statelis_fault_vote5_bool(bool a,bool b,bool c,bool d,bool e);
 ```
 
-- Header contract: No detailed contract comment accompanies this declaration. Its parameter and return types are shown above; inspect the implementation and tests before relying on edge-case behavior.
-- Direct test: present in the enabled root or preserved module test suite (verified inventory: 53/53 public functions).
+- Returns true when at least three of the five Boolean inputs are true. Inputs are passed by value; there is no invalid value or failure path.
+- Direct test: [`fault_vote5_bool_test_candidate.c`](../tests/fault_vote5_bool_test_candidate.c) exhausts all 32 input combinations.
 
 ## `statelis_fraction_mediant_i32`
 
@@ -212,8 +212,8 @@ bool statelis_fraction_mediant_i32(int32_t a_num, int32_t a_den,
                              int32_t *result_num, int32_t *result_den);
 ```
 
-- Header contract: No detailed contract comment accompanies this declaration. Its parameter and return types are shown above; inspect the implementation and tests before relying on edge-case behavior.
-- Direct test: present in the enabled root or preserved module test suite (verified inventory: 53/53 public functions).
+- For rational inputs with nonzero denominators, normalizes denominator signs, reduces the inputs, forms the mediant `(a_num + b_num)/(a_den + b_den)`, then reduces the result. Returns false for zero denominators, null or identical output pointers, or a result that cannot fit the int32 outputs; outputs are unchanged on failure. The resulting denominator is positive.
+- Direct test: [`fraction_mediant_i32_test_basic.c`](../tests/fraction_mediant_i32_test_basic.c) covers reduction, negative denominators, zero numerator, zero denominator and identical outputs.
 
 ## `statelis_frugal_median_i32_experiment_init`
 
@@ -374,8 +374,8 @@ bool statelis_interval_mean_u32(const uint32_t *intervals, uint32_t count,
                           uint32_t *mean);
 ```
 
-- Header contract: No detailed contract comment accompanies this declaration. Its parameter and return types are shown above; inspect the implementation and tests before relying on edge-case behavior.
-- Direct test: present in the enabled root or preserved module test suite (verified inventory: 53/53 public functions).
+- Computes the arithmetic mean of `count` unsigned intervals using a uint64 accumulator and integer division; fractional parts are discarded (floor). Requires nonnull array and output pointers and `count > 0`. Invalid parameters return false without modifying the output. For uint32 inputs and a uint32 count, the complete sum fits uint64.
+- Direct test: [`interval_mean_u32_contract.c`](../tests/interval_mean_u32_contract.c) covers truncation, large sums, zero count, null inputs/outputs and failure preservation.
 
 ## `statelis_js_divergence_binary_q_experiment`
 
@@ -452,8 +452,8 @@ bool statelis_mad5_i32(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e,
 uint32_t statelis_mod_average_u32(uint32_t a, uint32_t b);
 ```
 
-- Header contract: No detailed contract comment accompanies this declaration. Its parameter and return types are shown above; inspect the implementation and tests before relying on edge-case behavior.
-- Direct test: present in the enabled root or preserved module test suite (verified inventory: 53/53 public functions).
+- Returns `floor((a + b)/2)` for uint32 inputs without overflowing the intermediate sum. When the exact mean is halfway between integers, the lower integer is returned. There is no failure path.
+- Direct test: [`mod_average_u32_test_basic.c`](../tests/mod_average_u32_test_basic.c) checks odd/even sums and uint32 boundary values.
 
 ## `statelis_mutual_information_binary_q_experiment`
 
@@ -489,8 +489,8 @@ bool statelis_odds_probability_q(uint32_t odds_q16,uint32_t *probability_q16);
 int32_t statelis_predict_median3_i32(int32_t x0, int32_t x1, int32_t x2);
 ```
 
-- Header contract: No detailed contract comment accompanies this declaration. Its parameter and return types are shown above; inspect the implementation and tests before relying on edge-case behavior.
-- Direct test: present in the enabled root or preserved module test suite (verified inventory: 53/53 public functions).
+- Returns the median of the three int32 inputs, including repeated values. The implementation uses comparisons and swaps only, so the complete signed input domain is supported without arithmetic overflow; there is no failure path.
+- Direct test: [`predict_median3_i32_test_median3.c`](../tests/predict_median3_i32_test_median3.c) exhausts the small signed domain and tests all triples from a set containing `INT32_MIN` and `INT32_MAX`; permutation invariance is checked.
 
 ## `statelis_probability_bayes_binary_q`
 

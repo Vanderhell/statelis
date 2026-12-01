@@ -14,7 +14,7 @@ The registered suite contains 164 CTest entries. The public API inventory has 53
 
 ## Recorded local matrix (2026-12-01)
 
-On the current GCC 16.1 strict C99 tree, the complete 164-entry CTest suite passed in both Debug and Release. The binary entropy differential test passed with Clang 22.1.8 using strict C99 warnings and UBSan trap instrumentation. The full Clang and MSVC suites have not been rerun on this exact source revision.
+On the current GCC 16.1 strict C99 tree, the complete 164-entry CTest suite passed in both Debug and Release, including after the public header contract cleanup. The binary entropy differential test passed with Clang 22.1.8 using strict C99 warnings and UBSan trap instrumentation. The full Clang and MSVC suites have not been rerun on this exact source revision.
 
 Previously executed full-suite matrix (162 CTest entries), with strict target warnings (`/W4 /WX` with MSVC, `-Wall -Wextra -Wpedantic -Werror` with GCC/Clang):
 
