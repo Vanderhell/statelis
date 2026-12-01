@@ -478,7 +478,7 @@ bool statelis_odds_probability_q(uint32_t odds_q16,uint32_t *probability_q16);
 ```
 
 - Header contract: Convert unsigned Q16.16 odds to probability odds/(1+odds), nearest-even.
-- Direct test: present in the enabled root or preserved module test suite (verified inventory: 53/53 public functions).
+- Direct test: [`odds_probability_q_experiment.c`](../tests/odds_probability_q_experiment.c) checks boundary values, every odds value from 0 through 65,535, 100,000 fixed-seed full-width values, null output rejection, and the Q16.16 result range. Its independent reference binary-searches the rounded result and compares exact integer distances; it does not duplicate production division.
 
 ## `statelis_predict_median3_i32`
 
