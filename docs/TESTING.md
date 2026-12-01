@@ -16,6 +16,8 @@ The registered suite contains 164 CTest entries. The public API inventory has 53
 
 On the current GCC 16.1 strict C99 tree, the complete 164-entry CTest suite passed in both Debug and Release, including after the public header contract cleanup. The binary entropy differential test passed with Clang 22.1.8 using strict C99 warnings and UBSan trap instrumentation. The full Clang and MSVC suites have not been rerun on this exact source revision.
 
+After the same Release build, the installed package was consumed with `find_package(Statelis CONFIG REQUIRED)` and `Statelis::Statelis` from separate GCC 16.1 C99 and G++ 16.1 C++11 programs; both compiled, linked and executed successfully. The C consumer called the binary-entropy implementation without linking a math library, confirming the test-only `libm` link is not propagated by the production target.
+
 Previously executed full-suite matrix (162 CTest entries), with strict target warnings (`/W4 /WX` with MSVC, `-Wall -Wextra -Wpedantic -Werror` with GCC/Clang):
 
 | Compiler | Configuration | Result |
