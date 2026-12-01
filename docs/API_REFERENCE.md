@@ -78,6 +78,7 @@ bool statelis_binary_entropy_q(uint32_t probability_q16,uint32_t *entropy_q16);
 
 - Contract: `probability_q16` is an unsigned Q16.16 value in `[0, 65536]`. Returns binary Shannon entropy `-p*log2(p) - (1-p)*log2(1-p)` in unsigned Q16.16, rounded to the nearest integer code; endpoint terms with zero probability contribute zero. Returns false for a null output or input above 65536 and leaves the output unchanged on failure. The implementation uses a fixed 32-step fractional logarithm approximation.
 - Direct test: [`binary_entropy_q_differential.c`](../tests/binary_entropy_q_differential.c) exhausts all 65,537 Q16.16 inputs against a `logl` reference rounded independently to nearest-even, and checks symmetry, monotonicity on `[0, 0.5]`, range and invalid-input output preservation. On GCC 16.1.0 / Windows x64, every rounded result matched the reference; the largest observed absolute error from the unrounded long-double result was 0.499921896 Q16.16 codes at input 5467. This is measured evidence over the full discrete input domain against the host math-library reference, not a proof of a real-number error bound.
+- Current direct test: [`direct_candidate_api_coverage.c`](../tests/direct_candidate_api_coverage.c).
 
 ## `statelis_circular_weighted_mean_q`
 
@@ -175,6 +176,7 @@ bool statelis_cross_entropy_q(const uint32_t *target_q16,
 
 - Verified implementation contract: Inputs are target and model probability histograms in Q16.16, each with 1..64 bins, each entry in [0, 65536], and each histogram summing exactly to 65536. Computes sum(target[i] * -log2(model[i])) in Q16.16 with nearest-even final rounding. A positive target paired with a zero model probability is rejected; zero-target bins are skipped. Null pointers, invalid counts, out-of-range values, non-normalized histograms, and zero model support return false without writing the output. The logarithm is a fixed 32-step binary approximation; no global real-number error bound has been established.
 - Direct test: [`test_cross_entropy.c`](../tests/oracle/legacy_modules/1170_cross-entropy-q/tests/test_cross_entropy.c), enabled in CTest.
+- Current direct test: [`direct_candidate_api_coverage.c`](../tests/direct_candidate_api_coverage.c).
 
 ## `statelis_distance_histogram_l1_u32`
 
@@ -226,6 +228,7 @@ bool statelis_frugal_median_i32_init(statelis_frugal_median_i32_state *state);
 
 - Verified implementation contract: Initializes caller-owned estimator state to estimate 0 and initialized=false. A null state returns false and is not modified; otherwise returns true.
 - Direct test: [`test_median.c`](../tests/oracle/legacy_modules/1204_frugal-median-step-i32/tests/test_median.c), enabled in CTest.
+- Current direct test: [`direct_candidate_api_coverage.c`](../tests/direct_candidate_api_coverage.c).
 
 ## `statelis_frugal_median_i32_step`
 
@@ -239,6 +242,7 @@ bool statelis_frugal_median_i32_step(statelis_frugal_median_i32_state *state,
 
 - Verified implementation contract: Consumes one signed sample. The first call sets estimate to that sample and marks the state initialized; later calls move estimate by exactly one toward the sample, or leave it unchanged when equal. State is caller-owned and no allocation occurs. A null state returns false without modification. This is a one-step frugal estimator, not an exact median of stored samples.
 - Direct test: [`test_median.c`](../tests/oracle/legacy_modules/1204_frugal-median-step-i32/tests/test_median.c), enabled in CTest.
+- Current direct test: [`direct_candidate_api_coverage.c`](../tests/direct_candidate_api_coverage.c).
 
 ## `statelis_gini_impurity_q`
 
@@ -253,6 +257,7 @@ bool statelis_gini_impurity_q(const uint32_t *probability_q16,
 
 - Verified implementation contract: Accepts 1..64 unsigned Q16.16 probabilities, each in [0, 65536], whose exact sum is 65536. Returns Gini impurity 1 - sum(p[i]^2) in Q16.16, rounded to nearest-even. Invalid pointers, count, entries, or total return false and preserve the output. The result is bounded by the Q16.16 unit interval.
 - Direct test: [`test_gini_impurity.c`](../tests/oracle/legacy_modules/1166_gini-impurity-q/tests/test_gini_impurity.c), enabled in CTest.
+- Current direct test: [`direct_candidate_api_coverage.c`](../tests/direct_candidate_api_coverage.c).
 
 ## `statelis_hist_cdf_normalize_q`
 
@@ -295,6 +300,7 @@ bool statelis_histogram_merge_u32(const uint32_t *left,
 
 - Header contract: Input/output ranges must be disjoint or exactly identical.
 - Direct test: present in the enabled root or preserved module test suite (verified inventory: 53/53 public functions).
+- Current direct test: [`direct_candidate_api_coverage.c`](../tests/direct_candidate_api_coverage.c).
 
 ## `statelis_histogram_min_nonzero_u32`
 
@@ -309,6 +315,7 @@ bool statelis_histogram_min_nonzero_u32(const uint32_t *bins,
 
 - Verified implementation contract: Scans a nonempty uint32 histogram and returns the smallest nonzero bin count. Returns false for null pointers, zero bins, or an all-zero histogram; the output is unchanged on failure. Runtime is linear in bin_count and the input is read-only.
 - Direct test: [`test_min_nonzero.c`](../tests/oracle/legacy_modules/1186_histogram-min-nonzero-u32/tests/test_min_nonzero.c), enabled in CTest.
+- Current direct test: [`direct_candidate_api_coverage.c`](../tests/direct_candidate_api_coverage.c).
 
 ## `statelis_histogram_mode_u32`
 
@@ -323,6 +330,7 @@ bool statelis_histogram_mode_u32(const uint32_t *bins,
 
 - Verified implementation contract: Returns the index of the first bin having the greatest count in a nonempty uint32 histogram. An all-zero histogram has no mode under this API and returns false. Null pointers or zero bins also return false; the output is preserved on failure. Runtime is linear in bin_count.
 - Direct test: [`test_mode.c`](../tests/oracle/legacy_modules/1185_histogram-mode-u32/tests/test_mode.c), enabled in CTest.
+- Current direct test: [`direct_candidate_api_coverage.c`](../tests/direct_candidate_api_coverage.c).
 
 ## `statelis_histogram_range_u32`
 
@@ -337,6 +345,7 @@ bool statelis_histogram_range_u32(const uint32_t *bins,
 
 - Verified implementation contract: For a histogram with at least one nonzero bin, returns the difference between the last and first occupied bin indices (the span in index units, not the number of occupied bins). Null pointers, zero bins, or an all-zero histogram return false and preserve the output. Runtime is linear in bin_count.
 - Direct test: [`test_range.c`](../tests/oracle/legacy_modules/1192_histogram-range-u32/tests/test_range.c), enabled in CTest.
+- Current direct test: [`direct_candidate_api_coverage.c`](../tests/direct_candidate_api_coverage.c).
 
 ## `statelis_histogram_sparsity_q`
 
@@ -351,6 +360,7 @@ bool statelis_histogram_sparsity_q(const uint32_t *bins,
 
 - Verified implementation contract: For 1..64 bins, returns the fraction of zero-count bins as unsigned Q16.16, rounded to nearest-even. Bin magnitudes are otherwise unrestricted uint32 values. Null pointers or an invalid bin count return false without modifying the output.
 - Direct test: [`test_sparsity.c`](../tests/oracle/legacy_modules/1180_histogram-sparsity-q/tests/test_sparsity.c), enabled in CTest.
+- Current direct test: [`direct_candidate_api_coverage.c`](../tests/direct_candidate_api_coverage.c).
 
 ## `statelis_huber_clip_i32`
 
@@ -390,6 +400,7 @@ bool statelis_js_divergence_binary_q(uint32_t p_q16,
 
 - Verified implementation contract: Computes binary Jensen-Shannon divergence between two Bernoulli distributions whose probabilities are Q16.16 values in [0, 65536]. The result is returned in Q16.16 with nearest-even final rounding. Invalid probabilities or null output return false without modifying the output. Logarithms use a fixed 32-step binary approximation; small negative approximation residue is clamped to zero. No global approximation-error bound has been established.
 - Direct test: [`test_js_binary.c`](../tests/oracle/legacy_modules/1169_js-divergence-binary-q/tests/test_js_binary.c), enabled in CTest.
+- Current direct test: [`direct_candidate_api_coverage.c`](../tests/direct_candidate_api_coverage.c).
 
 ## `statelis_kl_divergence_binary_q`
 
@@ -404,6 +415,7 @@ bool statelis_kl_divergence_binary_q(uint32_t p_q16,
 
 - Verified implementation contract: Computes KL divergence D(p || q) for Bernoulli probabilities in unsigned Q16.16. Inputs must be in [0, 65536]; a positive p mass where q has zero mass is rejected. Returns the result in Q16.16 with nearest-even final rounding; a small negative approximation residue is clamped to zero. Invalid inputs or null output return false and preserve the output. Logarithms use a fixed 32-step approximation; no global real-number error bound has been established.
 - Direct test: [`test_kl_binary.c`](../tests/oracle/legacy_modules/1168_kl-divergence-binary-q/tests/test_kl_binary.c), enabled in CTest.
+- Current direct test: [`direct_candidate_api_coverage.c`](../tests/direct_candidate_api_coverage.c).
 
 ## `statelis_knn_second_index_u32`
 
@@ -467,6 +479,7 @@ bool statelis_mutual_information_binary_q(const uint32_t joint_q16[4],
 
 - Verified implementation contract: Accepts a four-entry Q16.16 joint distribution in row-major order [x0y0, x0y1, x1y0, x1y1], with each entry in [0, 65536] and total exactly 65536. Returns I(X;Y)=H(X)+H(Y)-H(X,Y) in Q16.16 with nearest-even final rounding; approximation residue below zero is clamped to zero and the result is capped at one bit. Invalid pointers, entries, or total return false and preserve the output. The logarithm uses a fixed 32-step approximation; no global error bound has been established.
 - Direct test: [`test_mutual_info.c`](../tests/oracle/legacy_modules/1173_mutual-information-binary-q/tests/test_mutual_info.c), enabled in CTest.
+- Current direct test: [`direct_candidate_api_coverage.c`](../tests/direct_candidate_api_coverage.c).
 
 ## `statelis_odds_probability_q`
 
@@ -613,6 +626,7 @@ bool statelis_remove_mean_i32(const int32_t *input, uint32_t count,
 
 - Header contract: Mean is nearest-even; outputs are exact sample-minus-rounded-mean in int64.
 - Direct test: present in the enabled root or preserved module test suite (verified inventory: 53/53 public functions).
+- Current direct test: [`direct_candidate_api_coverage.c`](../tests/direct_candidate_api_coverage.c).
 
 ## `statelis_score_argmax_i32`
 
@@ -625,6 +639,7 @@ bool statelis_score_argmax_i32(const int32_t *scores,size_t count,size_t *index)
 
 - Verified implementation contract: Returns the index of the first maximum in a nonempty int32 score array. Requires a nonnull array and output pointer and count greater than zero. Returns false on invalid parameters and leaves the output unchanged; ties select the earliest index.
 - Direct test: [`test_score_argmax.c`](../tests/oracle/legacy_modules/0986_score-argmax-i32/tests/test_score_argmax.c), enabled in CTest.
+- Current direct test: [`direct_candidate_api_coverage.c`](../tests/direct_candidate_api_coverage.c).
 
 ## `statelis_score_argmin_i32`
 
@@ -637,6 +652,7 @@ bool statelis_score_argmin_i32(const int32_t *scores,size_t count,size_t *index)
 
 - Verified implementation contract: Returns the index of the first minimum in a nonempty int32 score array. Requires a nonnull array and output pointer and count greater than zero. Returns false on invalid parameters and leaves the output unchanged; ties select the earliest index.
 - Direct test: [`test_score_argmin.c`](../tests/oracle/legacy_modules/0987_score-argmin-i32/tests/test_score_argmin.c), enabled in CTest.
+- Current direct test: [`direct_candidate_api_coverage.c`](../tests/direct_candidate_api_coverage.c).
 
 ## `statelis_sensor_vote_weighted_i32`
 
@@ -674,6 +690,7 @@ bool statelis_vote_plurality_u32(const uint32_t *votes,size_t count,uint32_t *wi
 
 - Verified implementation contract: Returns the uint32 value occurring most often in a nonempty vote array and its occurrence count. Ties are resolved in favor of the earliest distinct value encountered. Null array/output pointers and zero count return false without writing outputs. The implementation compares each input against the full array and therefore has quadratic time complexity; it allocates no memory.
 - Direct test: [`test_plurality.c`](../tests/oracle/legacy_modules/0991_vote-plurality-u32/tests/test_plurality.c), enabled in CTest.
+- Current direct test: [`direct_candidate_api_coverage.c`](../tests/direct_candidate_api_coverage.c).
 
 ## `statelis_weighted_slot_u32`
 

@@ -12,10 +12,10 @@ Use a separate build directory and CMAKE_BUILD_TYPE=Release. Test checks remain 
 
 ## Recorded results
 
-- GCC 16.1.0 strict C99 Debug and Release: 164/164 CTest PASS each.
-- MSVC 19.42 Debug and Release: 164/164 PASS on the current API naming revision.
+- GCC 16.1.0 strict C99 Debug and Release: 164/164 CTest PASS each (previous recorded revision).
+- MSVC 19.42 Debug and Release: 165/165 CTest PASS on 2026-12-01 after adding `direct_candidate_api_coverage.c`.
 - Clang 22.1.8 with UBSan trap instrumentation passed selected probability and entropy differential tests; this is not a full-suite sanitizer result.
 
-The suite directly calls all 53 public APIs. Differential checks include all valid entropy input codes and 100,000 fixed-seed probability inputs against independent references. Other APIs have operation tests with coverage varying by function. These results do not prove all-input correctness.
+The recorded API inventory contains 53 callable public functions. `direct_candidate_api_coverage.c` directly exercises the score selection, plurality vote, mean removal, entropy/divergence, histogram, merge, and running-median APIs. Differential checks include all valid entropy input codes and 100,000 fixed-seed probability inputs against independent references. Other APIs have operation tests with coverage varying by function. These results do not prove all-input correctness.
 
 ASan and whole-library UBSan: NOT RUN. Current ESP32-S3 API validation: HW NOT VERIFIED. Per-API cycles and isolated flash, static RAM, and stack: NOT MEASURED.
