@@ -43,7 +43,7 @@ int main(void)
         long double entropy = 0.0L;
         long double code_error;
 
-        CHECK(statelis_binary_entropy_q_experiment(probability, &actual));
+        CHECK(statelis_binary_entropy_q(probability, &actual));
         CHECK(actual <= UINT32_C(65536));
         if (p != 0.0L) entropy -= p * logl(p) / logl(2.0L);
         if (q != 0.0L) entropy -= q * logl(q) / logl(2.0L);
@@ -61,16 +61,16 @@ int main(void)
     for (probability = 0u; probability <= UINT32_C(32768); ++probability) {
         uint32_t actual = UINT32_MAX;
         uint32_t symmetric = UINT32_MAX;
-        CHECK(statelis_binary_entropy_q_experiment(probability, &actual));
-        CHECK(statelis_binary_entropy_q_experiment(UINT32_C(65536) - probability, &symmetric));
+        CHECK(statelis_binary_entropy_q(probability, &actual));
+        CHECK(statelis_binary_entropy_q(UINT32_C(65536) - probability, &symmetric));
         CHECK(actual == symmetric);
     }
     {
         uint32_t output = UINT32_C(0x13579bdf);
-        CHECK(!statelis_binary_entropy_q_experiment(UINT32_C(65537), &output));
+        CHECK(!statelis_binary_entropy_q(UINT32_C(65537), &output));
         CHECK(output == UINT32_C(0x13579bdf));
-        CHECK(!statelis_binary_entropy_q_experiment(0u, NULL));
-        CHECK(!statelis_binary_entropy_q_experiment(UINT32_MAX, &output));
+        CHECK(!statelis_binary_entropy_q(0u, NULL));
+        CHECK(!statelis_binary_entropy_q(UINT32_MAX, &output));
         CHECK(output == UINT32_C(0x13579bdf));
     }
 

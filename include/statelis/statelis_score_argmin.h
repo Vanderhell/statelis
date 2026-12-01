@@ -8,7 +8,7 @@ extern "C" {
 #include <stddef.h>
 #include <stdint.h>
 #include <stdbool.h>
-bool statelis_score_argmin_i32_experiment(const int32_t *scores,size_t count,size_t *index);
+bool statelis_score_argmin_i32(const int32_t *scores,size_t count,size_t *index);
 
 #ifdef __cplusplus
 }

@@ -2,7 +2,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-bool statelis_histogram_min_nonzero_u32_experiment(const uint32_t *bins,
+bool statelis_histogram_min_nonzero_u32(const uint32_t *bins,
                                              uint32_t bin_count,
                                              uint32_t *minimum_out)
 {

@@ -7,7 +7,7 @@ extern "C" {
 
 #include <stdbool.h>
 #include <stdint.h>
-bool statelis_histogram_mode_u32_experiment(const uint32_t *bins,
+bool statelis_histogram_mode_u32(const uint32_t *bins,
                                       uint32_t bin_count,
                                       uint32_t *mode_index);
 

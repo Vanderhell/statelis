@@ -7,7 +7,7 @@ extern "C" {
 
 #include <stdbool.h>
 #include <stdint.h>
-bool statelis_binary_entropy_q_experiment(uint32_t probability_q16,uint32_t *entropy_q16);
+bool statelis_binary_entropy_q(uint32_t probability_q16,uint32_t *entropy_q16);
 
 #ifdef __cplusplus
 }

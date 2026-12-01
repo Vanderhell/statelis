@@ -5,7 +5,7 @@
 #define MAX_BINS 64u
 #define Q16_ONE UINT32_C(65536)
 
-bool statelis_histogram_sparsity_q_experiment(const uint32_t *bins,
+bool statelis_histogram_sparsity_q(const uint32_t *bins,
                                         size_t bin_count,
                                         uint32_t *sparsity_q16)
 {

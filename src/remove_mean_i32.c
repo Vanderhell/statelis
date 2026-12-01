@@ -1,7 +1,7 @@
 #include <statelis/statelis_remove_mean_i32.h>
 #include <stddef.h>
 
-bool statelis_remove_mean_i32_experiment(const int32_t *input,uint32_t count,int64_t *output,int32_t *mean_out)
+bool statelis_remove_mean_i32(const int32_t *input,uint32_t count,int64_t *output,int32_t *mean_out)
 {
     int64_t sum=0,mean64;
     uint64_t magnitude,quotient,remainder;

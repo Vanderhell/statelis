@@ -1,7 +1,7 @@
 #include <statelis/statelis_median.h>
 #include <stddef.h>
 
-bool statelis_frugal_median_i32_experiment_init(statelis_frugal_median_i32_experiment_state *state)
+bool statelis_frugal_median_i32_init(statelis_frugal_median_i32_state *state)
 {
     if (state == NULL) return false;
     state->estimate = 0;
@@ -9,7 +9,7 @@ bool statelis_frugal_median_i32_experiment_init(statelis_frugal_median_i32_exper
     return true;
 }
 
-bool statelis_frugal_median_i32_experiment_step(statelis_frugal_median_i32_experiment_state *state,
+bool statelis_frugal_median_i32_step(statelis_frugal_median_i32_state *state,
                                           int32_t sample)
 {
     if (state == NULL) return false;

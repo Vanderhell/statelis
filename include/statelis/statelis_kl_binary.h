@@ -7,7 +7,7 @@ extern "C" {
 
 #include <stdbool.h>
 #include <stdint.h>
-bool statelis_kl_divergence_binary_q_experiment(uint32_t p_q16,
+bool statelis_kl_divergence_binary_q(uint32_t p_q16,
                                          uint32_t q_q16,
                                          uint32_t *divergence_q16);
 

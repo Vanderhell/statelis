@@ -8,7 +8,7 @@ extern "C" {
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
-bool statelis_histogram_sparsity_q_experiment(const uint32_t *bins,
+bool statelis_histogram_sparsity_q(const uint32_t *bins,
                                         size_t bin_count,
                                         uint32_t *sparsity_q16);
 

@@ -8,7 +8,7 @@ extern "C" {
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
-bool statelis_cross_entropy_q_experiment(const uint32_t *target_q16,
+bool statelis_cross_entropy_q(const uint32_t *target_q16,
                                    const uint32_t *model_q16,
                                    size_t bin_count,
                                    uint32_t *cross_entropy_q16);

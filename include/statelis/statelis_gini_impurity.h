@@ -8,7 +8,7 @@ extern "C" {
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
-bool statelis_gini_impurity_q_experiment(const uint32_t *probability_q16,
+bool statelis_gini_impurity_q(const uint32_t *probability_q16,
                                   size_t bin_count,
                                   uint32_t *impurity_q16);
 

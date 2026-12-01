@@ -11,10 +11,10 @@ extern "C" {
 typedef struct {
     int32_t estimate;
     bool initialized;
-} statelis_frugal_median_i32_experiment_state;
+} statelis_frugal_median_i32_state;
 
-bool statelis_frugal_median_i32_experiment_init(statelis_frugal_median_i32_experiment_state *state);
-bool statelis_frugal_median_i32_experiment_step(statelis_frugal_median_i32_experiment_state *state,
+bool statelis_frugal_median_i32_init(statelis_frugal_median_i32_state *state);
+bool statelis_frugal_median_i32_step(statelis_frugal_median_i32_state *state,
                                           int32_t sample);
 
 #ifdef __cplusplus

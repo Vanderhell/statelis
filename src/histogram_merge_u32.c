@@ -2,7 +2,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-bool statelis_histogram_merge_u32_experiment(const uint32_t *left,
+bool statelis_histogram_merge_u32(const uint32_t *left,
                                        const uint32_t *right,
                                        size_t bin_count,
                                        uint32_t *merged_out)

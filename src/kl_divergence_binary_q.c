@@ -28,7 +28,7 @@ static uint64_t neg_log2_probability_q32(uint32_t p)
     return ((uint64_t)(16u - exponent) << 32u) - fraction;
 }
 
-bool statelis_kl_divergence_binary_q_experiment(uint32_t p_q16,
+bool statelis_kl_divergence_binary_q(uint32_t p_q16,
                                          uint32_t q_q16,
                                          uint32_t *divergence_q16)
 {

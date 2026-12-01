@@ -5,7 +5,7 @@
 #define STATELIS_GINI_Q_MAX_BINS 64u
 #define STATELIS_GINI_Q_ONE 65536u
 
-bool statelis_gini_impurity_q_experiment(const uint32_t *probability_q16,
+bool statelis_gini_impurity_q(const uint32_t *probability_q16,
                                   size_t bin_count,
                                   uint32_t *impurity_q16)
 {

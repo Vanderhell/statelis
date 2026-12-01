@@ -29,7 +29,7 @@ static uint64_t weighted_entropy_q48(const uint32_t *values,unsigned count)
     return sum;
 }
 
-bool statelis_mutual_information_binary_q_experiment(const uint32_t joint_q16[4],
+bool statelis_mutual_information_binary_q(const uint32_t joint_q16[4],
                                                uint32_t *mutual_information_q16)
 {
     uint64_t total=0u, hx, hy, hxy;

@@ -10,7 +10,7 @@ ctest --test-dir build -C Debug --output-on-failure
 
 For Release, configure a separate build directory and set `CMAKE_BUILD_TYPE=Release`. MSVC uses the selected `--config` at build and test time. The test targets explicitly keep their checks enabled when `NDEBUG` is set.
 
-The registered suite contains 164 CTest entries. The public API inventory has 53 functions; direct-call coverage is checked against the current headers. Among the differential tests, `tests/surprisal_q_differential.c` exhaustively checks all 65,536 valid probability codes against a `logl` reference; `tests/binary_entropy_q_differential.c` exhausts all 65,537 Q16.16 inputs against an independent `logl` reference; and `tests/odds_probability_q_experiment.c` checks every odds input from 0 through 65,535 and 100,000 fixed-seed full-width values against an independent binary-search/exact-distance reference. These are direct-call and semantic checks, not a claim of full code coverage or exhaustive testing of other APIs.
+The registered suite contains 164 CTest entries. The public API inventory has 53 functions; direct-call coverage is checked against the current headers. Among the differential tests, `tests/surprisal_q_differential.c` exhaustively checks all 65,536 valid probability codes against a `logl` reference; `tests/binary_entropy_q_differential.c` exhausts all 65,537 Q16.16 inputs against an independent `logl` reference; and `tests/odds_probability_q.c` checks every odds input from 0 through 65,535 and 100,000 fixed-seed full-width values against an independent binary-search/exact-distance reference. These are direct-call and semantic checks, not a claim of full code coverage or exhaustive testing of other APIs.
 
 ## Recorded local matrix (2026-12-01)
 
@@ -42,3 +42,7 @@ The follow-up documentation commit's workflow [45853203387](https://github.com/V
 - Historical project-level firmware result: `STATELIS_ALL38_PASS` (38 test programs, reported 2026-11-19). This is historical suite evidence and does not establish current-revision, all-API hardware coverage.
 
 See [Audit](AUDIT.md) and [Performance](PERFORMANCE.md) for scope and limitations.
+
+## Current product API naming revision
+
+Historical research-state suffixes were removed from the validated statistics API symbols and the frugal-median state type. Production arithmetic bodies were preserved, and CMake continued to execute archived tests through the legacy compatibility mappings. MSVC 19.42.34444.0, Visual Studio 2022 x64, strict warnings passed **164/164 CTest in Debug** and **164/164 in Release** on this revision.

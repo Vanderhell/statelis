@@ -21,7 +21,7 @@ static uint64_t neg_log2_probability_q32(uint32_t raw)
     return ((uint64_t)(16u-exponent) << 32u) - fraction;
 }
 
-bool statelis_cross_entropy_q_experiment(const uint32_t *target_q16,
+bool statelis_cross_entropy_q(const uint32_t *target_q16,
                                    const uint32_t *model_q16,
                                    size_t bin_count,
                                    uint32_t *cross_entropy_q16)

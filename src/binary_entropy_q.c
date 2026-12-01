@@ -11,7 +11,7 @@ static uint64_t neg_log2_q32(uint32_t p)
     for(unsigned i=0u;i<32u;++i){z=(z*z)>>31u;f<<=1u;if(z>=(UINT64_C(1)<<32u)){z>>=1u;f|=1u;}}
     return ((uint64_t)(16u-e)<<32u)-f;
 }
-bool statelis_binary_entropy_q_experiment(uint32_t p,uint32_t *out)
+bool statelis_binary_entropy_q(uint32_t p,uint32_t *out)
 {
     uint32_t q;uint64_t w,k,r;
     if(out==NULL||p>UINT32_C(65536))return false;
