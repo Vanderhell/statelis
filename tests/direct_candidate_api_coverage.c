@@ -9,6 +9,23 @@
     } \
 } while (0)
 
+static uint32_t median_rng = UINT32_C(0x1204A93D);
+
+static uint32_t next_median_u32(void)
+{
+    median_rng ^= median_rng << 13;
+    median_rng ^= median_rng >> 17;
+    median_rng ^= median_rng << 5;
+    return median_rng;
+}
+
+static int32_t median_signed_from_bits(uint32_t bits)
+{
+    return bits <= (uint32_t)INT32_MAX
+        ? (int32_t)bits
+        : (int32_t)((int64_t)bits - INT64_C(4294967296));
+}
+
 int main(void)
 {
     const int32_t scores[] = { INT32_MIN, 7, INT32_MAX, 7 };
@@ -98,6 +115,31 @@ int main(void)
     CHECK(median_state.estimate == 11);
     CHECK(statelis_frugal_median_i32_step(&median_state, INT32_MIN));
     CHECK(median_state.estimate == 10);
+
+    /* Compare a long deterministic state sequence with an independent model. */
+    {
+        statelis_frugal_median_i32_state actual;
+        int32_t expected = 0;
+        bool initialized = false;
+        uint32_t i;
+        CHECK(statelis_frugal_median_i32_init(&actual));
+        for (i = 0u; i < 100000u; ++i) {
+            const int32_t sample = median_signed_from_bits(next_median_u32());
+            if (!initialized) {
+                expected = sample;
+                initialized = true;
+            } else if (sample > expected) {
+                ++expected;
+            } else if (sample < expected) {
+                --expected;
+            }
+            CHECK(statelis_frugal_median_i32_step(&actual, sample));
+            CHECK(actual.initialized == initialized && actual.estimate == expected);
+        }
+        CHECK(statelis_frugal_median_i32_init(&actual));
+        CHECK(!actual.initialized && actual.estimate == 0);
+        CHECK(!statelis_frugal_median_i32_init(NULL));
+    }
 
     puts("Statelis candidate API direct coverage PASS");
     return 0;
