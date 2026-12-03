@@ -1,5 +1,6 @@
 #include <statelis/statelis_fraction_mediant_i32.h>
 #include <limits.h>
+#include <stddef.h>
 #define CHECK(c) do { if (!(c)) return __LINE__; } while (0)
 int main(void)
 {
