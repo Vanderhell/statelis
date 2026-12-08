@@ -1,5 +1,6 @@
 #include <statelis/statelis_binary_entropy.h>
 
+#include <inttypes.h>
 #include <math.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -74,7 +75,7 @@ int main(void)
         CHECK(output == UINT32_C(0x13579bdf));
     }
 
-    printf("binary entropy exhaustive logl differential PASS; rounded-code mismatch: 0; max observed absolute error: %.9f Q16.16 codes at p=%u\n",
+    printf("binary entropy exhaustive logl differential PASS; rounded-code mismatch: 0; max observed absolute error: %.9f Q16.16 codes at p=%" PRIu32 "\n",
            (double)maximum_absolute_code_error, worst_absolute_probability);
     return 0;
 }

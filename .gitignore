@@ -4,3 +4,4 @@
 /Testing/
 *.user
 *.suo
+tests/hardware_esp32s3/sdkconfig
