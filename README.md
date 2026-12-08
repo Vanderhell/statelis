@@ -47,17 +47,6 @@ Link the `Statelis::Statelis` target through `add_subdirectory()`, or install th
 
 ## Validation
 
-GCC 16.1.0 strict C99 Debug and Release passed 164/164 tests each. MSVC 19.42 passed 164/164 in Debug and Release on the current API naming revision. Selected Clang UBSan-instrumented differential tests passed; full-suite ASan/UBSan are NOT RUN. ESP32-S3: HW NOT VERIFIED; per-API timing and isolated memory: NOT MEASURED.
-
-See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md) for scope.
-
-
 ## Documentation and license
-
-- [API reference](docs/API_REFERENCE.md)
-- [Functional guide](docs/FAMILY_GUIDE.md)
-- [Architecture and integration](docs/ARCHITECTURE.md)
-- [Testing](docs/TESTING.md)
-- [Performance](docs/PERFORMANCE.md)
 
 Licensed under Apache License 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
