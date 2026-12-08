@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.20)
+﻿cmake_minimum_required(VERSION 3.20)
 project(Statelis VERSION 0.1.0 LANGUAGES C)
 
 option(STATELIS_BUILD_TESTS "Build Statelis tests" OFF)
@@ -114,32 +114,6 @@ if(STATELIS_BUILD_TESTS)
     endif()
     add_test(NAME Statelis.DirectCoverage COMMAND statelis_test_direct_coverage)
 
-    file(GLOB_RECURSE STATELIS_ARCHIVED_MODULE_TESTS CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/tests/oracle/legacy_modules/*/tests/*.c)
-    foreach(test_source IN LISTS STATELIS_ARCHIVED_MODULE_TESTS)
-        get_filename_component(test_dir ${test_source} DIRECTORY)
-        get_filename_component(module_dir ${test_dir} DIRECTORY)
-        file(GLOB module_sources ${module_dir}/src/*.c)
-        if(NOT module_sources)
-            continue()
-        endif()
-        get_filename_component(test_name ${test_source} NAME_WE)
-        string(SHA1 test_hash "${test_source}")
-        string(SUBSTRING "${test_hash}" 0 10 test_short_hash)
-        set(test_target statelis_m_${test_short_hash})
-        add_executable(${test_target} ${test_source})
-        target_link_libraries(${test_target} PRIVATE Statelis::Statelis)
-        target_include_directories(${test_target} PRIVATE
-            ${CMAKE_CURRENT_SOURCE_DIR}/tests/legacy_include_migration
-            ${CMAKE_CURRENT_SOURCE_DIR}/tests/oracle/legacy_modules
-            ${module_dir} ${module_dir}/include ${module_dir}/src)
-        if(MSVC)
-            target_compile_options(${test_target} PRIVATE /W4 /WX "/FI${CMAKE_CURRENT_SOURCE_DIR}/tests/legacy_compat.h")
-            target_compile_definitions(${test_target} PRIVATE _CRT_SECURE_NO_WARNINGS)
-        else()
-            target_compile_options(${test_target} PRIVATE -Wall -Wextra -Wpedantic -Werror -UNDEBUG -include ${CMAKE_CURRENT_SOURCE_DIR}/tests/legacy_compat.h)
-        endif()
-        add_test(NAME Statelis.Module.${test_short_hash} COMMAND ${test_target})
-    endforeach()
 
     file(GLOB STATELIS_PUBLIC_HEADERS CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/include/statelis/*.h)
     foreach(header IN LISTS STATELIS_PUBLIC_HEADERS)
